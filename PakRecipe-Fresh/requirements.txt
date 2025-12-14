@@ -1,0 +1,4 @@
+# Python dependencies
+tensorflow>=2.15.0,<2.16.0
+flask>=3.0.0
+pillow>=10.0.0

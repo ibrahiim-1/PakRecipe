@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PakRecipe - Pakistani Food Classifier</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🍛 PakRecipe</h1>
+            <p class="subtitle">Pakistani Food Classification with AI</p>
+        </div>
+        
+        <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+            <div class="upload-icon">📸</div>
+            <div class="upload-text">Click to upload or drag & drop</div>
+            <div class="upload-hint">PNG, JPG or GIF (max. 5MB)</div>
+            <input type="file" id="fileInput" accept="image/*">
+        </div>
+        
+        <div id="fileNameDisplay" style="text-align: center; margin: 10px 0; color: #667eea; font-weight: 600;"></div>
+        
+        <button class="btn-predict" onclick="predictDish()" id="predictBtn">🔍 Identify Dish</button>
+        
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p style="margin-top: 10px; color: #667eea;">Analyzing image...</p>
+        </div>
+        
+        <div class="error" id="error"></div>
+        
+        <div class="results" id="results">
+            <div class="dish-name" id="dishName"></div>
+            <div class="confidence" id="confidence"></div>
+            
+            <div class="recipe-section">
+                <h3>📝 Description</h3>
+                <div class="recipe-content" id="description"></div>
+            </div>
+            
+            <div class="recipe-section">
+                <h3>🥘 Ingredients</h3>
+                <ul class="recipe-content" id="ingredients"></ul>
+            </div>
+            
+            <div class="recipe-section">
+                <h3>⏱️ Cooking Info</h3>
+                <div class="recipe-content">
+                    <p><strong>Prep Time:</strong> <span id="prepTime"></span></p>
+                    <p><strong>Cook Time:</strong> <span id="cookTime"></span></p>
+                    <p><strong>Servings:</strong> <span id="servings"></span></p>
+                    <p><strong>Difficulty:</strong> <span id="difficulty"></span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const fileInput = document.getElementById('fileInput');
+        const fileNameDisplay = document.getElementById('fileNameDisplay');
+        const loading = document.getElementById('loading');
+        const results = document.getElementById('results');
+        const errorDiv = document.getElementById('error');
+        
+        fileInput.addEventListener('change', (e) => {
+            const fileName = e.target.files[0]?.name;
+            fileNameDisplay.textContent = fileName ? `Selected: ${fileName}` : '';
+        });
+        
+        function predictDish() {
+            const file = fileInput.files[0];
+            if (!file) {
+                showError('Please select an image first!');
+                return;
+            }
+            
+            const formData = new FormData();
+            formData.append('file', file);
+            
+            loading.style.display = 'block';
+            results.style.display = 'none';
+            errorDiv.style.display = 'none';
+            
+            fetch('/predict', {
+                method: 'POST',
+                body: formData
+            })
+            .then(res => res.json())
+            .then(data => {
+                loading.style.display = 'none';
+                
+                if (data.success) {
+                    displayResults(data);
+                } else {
+                    showError(data.error || 'Prediction failed!');
+                }
+            })
+            .catch(err => {
+                loading.style.display = 'none';
+                showError('Error: ' + err.message);
+            });
+        }
+        
+        function displayResults(data) {
+            const recipe = data.recipe;
+            
+            document.getElementById('dishName').textContent = recipe.name;
+            document.getElementById('confidence').textContent = 
+                `Confidence: ${data.confidence}%`;
+            document.getElementById('description').textContent = recipe.description;
+            
+            const ingredientsList = document.getElementById('ingredients');
+            ingredientsList.innerHTML = recipe.ingredients
+                .map(ing => `<li>${ing}</li>`)
+                .join('');
+            
+            document.getElementById('prepTime').textContent = recipe.prep_time;
+            document.getElementById('cookTime').textContent = recipe.cook_time;
+            document.getElementById('servings').textContent = recipe.servings;
+            document.getElementById('difficulty').textContent = recipe.difficulty;
+            
+            results.style.display = 'block';
+        }
+        
+        function showError(message) {
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+        }
+    </script>
+</body>
+</html>

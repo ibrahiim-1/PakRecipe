@@ -1,0 +1,110 @@
+{
+  "aloo_gobi": {
+    "name": "Aloo Gobi",
+    "description": "Spiced potatoes and cauliflower curry, popular Pakistani side dish",
+    "ingredients": ["Potatoes", "Cauliflower", "Onions", "Tomatoes", "Ginger-garlic", "Spices", "Oil"],
+    "prep_time": "15 minutes",
+    "cook_time": "25 minutes",
+    "servings": "4",
+    "difficulty": "Easy"
+  },
+  "biryani": {
+    "name": "Biryani",
+    "description": "Fragrant rice dish layered with meat and aromatic spices",
+    "ingredients": ["Basmati rice", "Mutton/Chicken", "Yogurt", "Fried onions", "Saffron", "Spices", "Ghee"],
+    "prep_time": "30 minutes",
+    "cook_time": "45 minutes",
+    "servings": "4",
+    "difficulty": "Medium"
+  },
+  "butter_chicken": {
+    "name": "Butter Chicken",
+    "description": "Creamy tomato-based chicken curry with butter and cashew sauce",
+    "ingredients": ["Chicken", "Tomatoes", "Butter", "Cream", "Cashews", "Spices", "Honey"],
+    "prep_time": "20 minutes",
+    "cook_time": "30 minutes",
+    "servings": "4",
+    "difficulty": "Medium"
+  },
+  "chapati": {
+    "name": "Chapati",
+    "description": "Soft whole wheat flatbread staple of Pakistani meals",
+    "ingredients": ["Whole wheat flour", "Water", "Salt", "Oil"],
+    "prep_time": "10 minutes",
+    "cook_time": "15 minutes",
+    "servings": "6",
+    "difficulty": "Easy"
+  },
+  "chicken_tikka": {
+    "name": "Chicken Tikka",
+    "description": "Marinated chicken pieces grilled to perfection",
+    "ingredients": ["Chicken", "Yogurt", "Lemon juice", "Ginger-garlic", "Spices", "Red chili powder"],
+    "prep_time": "2 hours (marination)",
+    "cook_time": "20 minutes",
+    "servings": "4",
+    "difficulty": "Medium"
+  },
+  "dal_makhani": {
+    "name": "Dal Makhani",
+    "description": "Creamy slow-cooked black lentils with butter and cream",
+    "ingredients": ["Black lentils (urad dal)", "Kidney beans", "Butter", "Cream", "Tomatoes", "Spices"],
+    "prep_time": "30 minutes",
+    "cook_time": "90 minutes",
+    "servings": "4",
+    "difficulty": "Medium"
+  },
+  "gajar_halwa": {
+    "name": "Gajar Halwa",
+    "description": "Rich carrot pudding dessert cooked with milk and nuts",
+    "ingredients": ["Carrots", "Milk", "Sugar", "Ghee", "Cardamom", "Almonds", "Cashews"],
+    "prep_time": "20 minutes",
+    "cook_time": "40 minutes",
+    "servings": "6",
+    "difficulty": "Easy"
+  },
+  "gulab_jamun": {
+    "name": "Gulab Jamun",
+    "description": "Deep-fried milk dumplings soaked in sugar syrup",
+    "ingredients": ["Milk powder", "Khoya", "Sugar syrup", "Ghee", "Baking soda", "Cardamom"],
+    "prep_time": "20 minutes",
+    "cook_time": "20 minutes",
+    "servings": "12 pieces",
+    "difficulty": "Medium"
+  },
+  "jalebi": {
+    "name": "Jalebi",
+    "description": "Crunchy pretzel-shaped fried batter soaked in syrup",
+    "ingredients": ["Flour", "Gram flour", "Yogurt", "Sugar syrup", "Saffron", "Ghee"],
+    "prep_time": "15 minutes + 8hr fermentation",
+    "cook_time": "20 minutes",
+    "servings": "20 pieces",
+    "difficulty": "Medium"
+  },
+  "kofta": {
+    "name": "Kofta",
+    "description": "Spiced meatballs in rich tomato-onion gravy",
+    "ingredients": ["Minced meat", "Onions", "Tomatoes", "Ginger-garlic", "Spices", "Yogurt"],
+    "prep_time": "30 minutes",
+    "cook_time": "45 minutes",
+    "servings": "4",
+    "difficulty": "Medium"
+  },
+  "lassi": {
+    "name": "Lassi",
+    "description": "Refreshing yogurt-based drink, sweet or salty",
+    "ingredients": ["Yogurt", "Milk", "Sugar/Salt", "Cardamom", "Rose water", "Ice"],
+    "prep_time": "5 minutes",
+    "cook_time": "0 minutes",
+    "servings": "2",
+    "difficulty": "Very Easy"
+  },
+  "ras_malai": {
+    "name": "Ras Malai",
+    "description": "Soft cheese balls soaked in thickened sweetened milk",
+    "ingredients": ["Milk", "Sugar syrup", "Saffron", "Cardamom", "Pistachios", "Rose water"],
+    "prep_time": "30 minutes",
+    "cook_time": "60 minutes",
+    "servings": "10 pieces",
+    "difficulty": "Hard"
+  }
+}
