@@ -22,21 +22,22 @@ DISHES = [
     'lassi', 'ras_malai'
 ]
 
-print("\n📂 Step 1: Checking organized dataset...")
+print("\n Step 1: Checking organized dataset...")
 
 # Verify data exists
 if not os.path.exists(TRAIN_PATH):
-    print(f"❌ {TRAIN_PATH} not found! Run python organize_dataset.py first!")
+    print(f" {TRAIN_PATH} not found! Run python organize_dataset.py first!")
     exit()
 
 if not os.path.exists(VAL_PATH):
-    print(f"❌ {VAL_PATH} not found! Run python organize_dataset.py first!")
+    print(f" {VAL_PATH} not found! Run python organize_dataset.py first!")
     exit()
 
-print(f"✅ Train folder: {TRAIN_PATH}")
-print(f"✅ Val folder: {VAL_PATH}")
+print(f"Train folder: {TRAIN_PATH}")
+print(f"Val folder: {VAL_PATH}")
 
-print("\n🔄 Step 2: Creating data generators...")
+print("\nStep 2
+: Creating data generators...")
 
 train_datagen = ImageDataGenerator(
     rescale=1./255,
@@ -63,11 +64,11 @@ val_gen = val_datagen.flow_from_directory(
     class_mode='categorical'
 )
 
-print(f"✅ Training samples: {train_gen.samples} images ({len(train_gen.class_indices)} classes)")
-print(f"✅ Validation samples: {val_gen.samples} images")
-print(f"✅ Classes: {list(train_gen.class_indices.keys())}")
+print(f" Training samples: {train_gen.samples} images ({len(train_gen.class_indices)} classes)")
+print(f" Validation samples: {val_gen.samples} images")
+print(f" Classes: {list(train_gen.class_indices.keys())}")
 
-print("\n🧠 Step 3: Building model...")
+print("\n Step 3: Building model...")
 
 tf.keras.backend.clear_session()
 
@@ -85,7 +86,7 @@ model = models.Sequential([
     base_model,
     layers.GlobalAveragePooling2D(),
     layers.Dense(256, activation='relu'),
-    layers.Dropout(0.5),
+    layers.Dropout(0.5), 
     layers.Dense(128, activation='relu'),
     layers.Dropout(0.3),
     layers.Dense(12, activation='softmax')  # 12 DISHES!
@@ -97,9 +98,9 @@ model.compile(
     metrics=['accuracy']
 )
 
-print("✅ Model built! 12 classes ready.")
+print(" Model built! 12 classes ready.")
 
-print("\n⏳ Step 4: Training...")
+print("\n Step 4: Training...")
 
 os.makedirs('models', exist_ok=True)
 
@@ -124,7 +125,7 @@ history = model.fit(
 
 best_acc = max(history.history['val_accuracy'])
 print("\n" + "="*70)
-print("✅ TRAINING COMPLETE!")
-print(f"🏆 Best Validation Accuracy: {best_acc*100:.2f}%")
-print("💾 Model saved: models/pakrecipe_model.keras")
+print(" TRAINING COMPLETE!")
+print(f" Best Validation Accuracy: {best_acc*100:.2f}%")
+print(" Model saved: models/pakrecipe_model.keras")
 print("="*70)

@@ -8,12 +8,12 @@ import os
 
 app = Flask(__name__)
 
-print("🍛 Loading PakRecipe Model...")
+print(" Loading PakRecipe Model...")
 try:
     model = load_model('models/pakrecipe_model.keras')
-    print("✅ Model loaded successfully!")
+    print(" Model loaded successfully!")
 except Exception as e:
-    print(f"⚠️ Model not found yet. Train it first!")
+    print(f" Model not found yet. Train it first!")
     print(f"Error: {e}")
     model = None
 
